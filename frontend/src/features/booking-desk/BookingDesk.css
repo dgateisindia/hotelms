@@ -1,0 +1,4969 @@
+/* ============================================================
+   BOOKING DESK
+   Guided hotel booking workflow
+
+   Uses global design tokens from:
+   src/styles/global.css
+============================================================ */
+
+
+/* ============================================================
+   PAGE
+============================================================ */
+
+.booking-desk-page {
+  width: 100%;
+  min-width: 0;
+
+  padding:
+    var(--space-5)
+    var(--page-padding)
+    var(--page-padding);
+
+  color:
+    var(--color-text);
+}
+
+
+/* ============================================================
+   HEADER
+============================================================ */
+
+.booking-desk-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap:
+    var(--space-4);
+
+  margin-bottom:
+    var(--space-5);
+}
+
+
+.booking-desk-header > div {
+  min-width: 0;
+}
+
+
+.booking-desk-header h1 {
+  margin: 0;
+
+  color:
+    var(--color-text);
+
+  font-size:
+    var(--font-size-2xl);
+
+  font-weight:
+    var(--font-weight-bold);
+
+  line-height:
+    var(--line-height-tight);
+}
+
+
+.booking-desk-header p {
+  margin:
+    var(--space-1)
+    0
+    0;
+
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    var(--font-size-sm);
+
+  line-height:
+    var(--line-height-normal);
+}
+
+
+.booking-desk-back-link {
+  min-height: 38px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap:
+    var(--space-2);
+
+  padding:
+    var(--space-2)
+    var(--space-3);
+
+  border:
+    1px solid
+    var(--color-border);
+
+  border-radius:
+    var(--radius-md);
+
+  background:
+    var(--color-surface);
+
+  color:
+    var(--color-text-secondary);
+
+  font:
+    inherit;
+
+  font-size:
+    var(--font-size-sm);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  cursor: pointer;
+
+  transition:
+    border-color
+      var(--transition-fast),
+    background-color
+      var(--transition-fast),
+    color
+      var(--transition-fast);
+}
+
+
+.booking-desk-back-link svg {
+  width: 15px;
+  height: 15px;
+}
+
+
+.booking-desk-back-link:hover {
+  border-color:
+    var(--color-primary);
+
+  background:
+    var(--color-primary-light);
+
+  color:
+    var(--color-primary);
+}
+
+
+/* ============================================================
+   STEP INDICATOR
+============================================================ */
+
+.booking-desk-steps {
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      4,
+      minmax(0, 1fr)
+    );
+
+  margin-bottom:
+    var(--space-5);
+
+  padding:
+    var(--space-4)
+    var(--space-5);
+
+  border:
+    1px solid
+    var(--color-border);
+
+  border-radius:
+    var(--radius-lg);
+
+  background:
+    var(--color-surface);
+
+  box-shadow:
+    var(--shadow-xs);
+}
+
+
+.booking-desk-step {
+  position: relative;
+
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+
+  gap:
+    var(--space-2);
+
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    var(--font-size-sm);
+
+  font-weight:
+    var(--font-weight-medium);
+}
+
+
+.booking-desk-step:not(:last-child)::after {
+  content: "";
+
+  position: absolute;
+
+  top: 50%;
+  right:
+    var(--space-4);
+
+  width:
+    calc(
+      100% -
+      122px
+    );
+
+  height: 1px;
+
+  background:
+    var(--color-divider);
+
+  transform:
+    translateY(-50%);
+}
+
+
+.booking-desk-step__number {
+  position: relative;
+
+  z-index: 2;
+
+  width: 30px;
+  height: 30px;
+
+  flex-shrink: 0;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border:
+    1px solid
+    var(--color-border);
+
+  border-radius:
+    var(--radius-pill);
+
+  background:
+    var(--color-surface-muted);
+
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-bold);
+}
+
+
+.booking-desk-step__number svg {
+  width: 14px;
+  height: 14px;
+}
+
+
+.booking-desk-step__label {
+  position: relative;
+
+  z-index: 2;
+
+  padding-right:
+    var(--space-2);
+
+  background:
+    var(--color-surface);
+
+  white-space:
+    nowrap;
+
+  overflow:
+    hidden;
+
+  text-overflow:
+    ellipsis;
+}
+
+
+.booking-desk-step--active {
+  color:
+    var(--color-primary);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+.booking-desk-step--active
+.booking-desk-step__number {
+  border-color:
+    var(--color-primary);
+
+  background:
+    var(--color-primary);
+
+  color:
+    var(--color-white);
+}
+
+
+.booking-desk-step--complete {
+  color:
+    var(--color-success);
+}
+
+
+.booking-desk-step--complete
+.booking-desk-step__number {
+  border-color:
+    var(--color-success);
+
+  background:
+    var(--color-success-bg);
+
+  color:
+    var(--color-success);
+}
+
+
+/* ============================================================
+   ERROR
+============================================================ */
+
+.booking-desk-error {
+  margin-bottom:
+    var(--space-4);
+
+  padding:
+    var(--space-3)
+    var(--space-4);
+
+  border:
+    1px solid
+    var(--color-danger-border);
+
+  border-radius:
+    var(--radius-md);
+
+  background:
+    var(--color-danger-bg);
+
+  color:
+    var(--color-danger);
+
+  font-size:
+    var(--font-size-sm);
+
+  line-height:
+    var(--line-height-normal);
+}
+
+
+/* ============================================================
+   MAIN CARD
+============================================================ */
+
+.booking-desk-card {
+  width: 100%;
+
+  overflow: hidden;
+
+  border:
+    1px solid
+    var(--color-border);
+
+  border-radius:
+    var(--radius-lg);
+
+  background:
+    var(--color-surface);
+
+  box-shadow:
+    var(--shadow-xs);
+}
+
+
+/* ============================================================
+   SECTION
+============================================================ */
+
+.booking-desk-section {
+  min-height: 420px;
+
+  padding:
+    var(--space-6);
+}
+
+
+.booking-desk-section__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap:
+    var(--space-4);
+
+  margin-bottom:
+    var(--space-5);
+}
+
+
+.booking-desk-eyebrow {
+  display: inline-block;
+
+  margin-bottom:
+    var(--space-1);
+
+  color:
+    var(--color-primary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-bold);
+
+  text-transform:
+    uppercase;
+
+  letter-spacing:
+    0.06em;
+}
+
+
+.booking-desk-section__header h2 {
+  margin: 0;
+
+  color:
+    var(--color-text);
+
+  font-size:
+    var(--font-size-xl);
+
+  font-weight:
+    var(--font-weight-bold);
+
+  line-height:
+    var(--line-height-tight);
+}
+
+
+.booking-desk-section__header p {
+  max-width: 680px;
+
+  margin:
+    var(--space-2)
+    0
+    0;
+
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    var(--font-size-sm);
+
+  line-height:
+    var(--line-height-normal);
+}
+
+
+/* ============================================================
+   FORM
+============================================================ */
+
+.booking-desk-form-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      2,
+      minmax(0, 1fr)
+    );
+
+  gap:
+    var(--space-5);
+}
+
+
+.booking-desk-field {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  gap:
+    var(--space-2);
+}
+
+
+.booking-desk-field--full {
+  grid-column:
+    1 / -1;
+}
+
+
+.booking-desk-field label {
+  color:
+    var(--color-text);
+
+  font-size:
+    var(--font-size-sm);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+.booking-desk-field label span {
+  margin-left: 3px;
+
+  color:
+    var(--color-danger);
+}
+
+
+.booking-desk-field input,
+.booking-desk-field select,
+.booking-desk-field textarea {
+  width: 100%;
+
+  min-width: 0;
+
+  box-sizing:
+    border-box;
+
+  border:
+    1px solid
+    var(--color-border);
+
+  border-radius:
+    var(--radius-md);
+
+  outline:
+    none;
+
+  background:
+    var(--color-white);
+
+  color:
+    var(--color-text);
+
+  font:
+    inherit;
+
+  font-size:
+    var(--font-size-sm);
+
+  transition:
+    border-color
+      var(--transition-fast),
+    box-shadow
+      var(--transition-fast),
+    background-color
+      var(--transition-fast);
+}
+
+
+.booking-desk-field input,
+.booking-desk-field select {
+  min-height:
+    var(--input-height);
+
+  padding:
+    0
+    var(--space-3);
+}
+
+
+.booking-desk-field textarea {
+  min-height: 120px;
+
+  padding:
+    var(--space-3);
+
+  resize:
+    vertical;
+
+  line-height:
+    var(--line-height-normal);
+}
+
+
+.booking-desk-field input:hover:not(:disabled),
+.booking-desk-field select:hover:not(:disabled),
+.booking-desk-field textarea:hover:not(:disabled) {
+  border-color:
+    var(--color-border-strong);
+}
+
+
+.booking-desk-field input:focus,
+.booking-desk-field select:focus,
+.booking-desk-field textarea:focus {
+  border-color:
+    var(--color-primary);
+
+  box-shadow:
+    0 0 0 3px
+    rgba(13, 27, 75, 0.1);
+}
+
+
+.booking-desk-field input:disabled,
+.booking-desk-field select:disabled,
+.booking-desk-field textarea:disabled {
+  background:
+    var(--color-surface-muted);
+
+  color:
+    var(--color-text-muted);
+
+  cursor:
+    not-allowed;
+}
+
+
+.booking-desk-field input::placeholder,
+.booking-desk-field textarea::placeholder {
+  color:
+    var(--color-placeholder);
+}
+
+
+.booking-desk-field small {
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    var(--font-size-xs);
+
+  line-height:
+    var(--line-height-normal);
+}
+
+
+/* ============================================================
+   CUSTOMER FOUND
+============================================================ */
+
+.booking-desk-customer-found {
+  display: flex;
+  align-items: center;
+
+  gap:
+    var(--space-3);
+
+  margin-bottom:
+    var(--space-5);
+
+  padding:
+    var(--space-3)
+    var(--space-4);
+
+  border:
+    1px solid
+    var(--color-success-border);
+
+  border-radius:
+    var(--radius-md);
+
+  background:
+    var(--color-success-bg);
+
+  color:
+    var(--color-success);
+}
+
+
+.booking-desk-customer-found > svg {
+  width: 20px;
+  height: 20px;
+
+  flex-shrink: 0;
+}
+
+
+.booking-desk-customer-found > div {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  gap:
+    var(--space-1);
+}
+
+
+.booking-desk-customer-found strong {
+  font-size:
+    var(--font-size-sm);
+
+  font-weight:
+    var(--font-weight-bold);
+}
+
+
+.booking-desk-customer-found span {
+  overflow: hidden;
+
+  color:
+    var(--color-text-secondary);
+
+  font-size:
+    var(--font-size-xs);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+/* ============================================================
+   INFO NOTE
+============================================================ */
+
+.booking-desk-note {
+  margin-top:
+    var(--space-5);
+
+  padding:
+    var(--space-3)
+    var(--space-4);
+
+  border:
+    1px solid
+    var(--color-info-border);
+
+  border-radius:
+    var(--radius-md);
+
+  background:
+    var(--color-info-bg);
+
+  color:
+    var(--color-info);
+
+  font-size:
+    var(--font-size-sm);
+
+  line-height:
+    var(--line-height-normal);
+}
+
+
+/* ============================================================
+   STAY
+============================================================ */
+
+.booking-desk-stay-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      2,
+      minmax(0, 1fr)
+    )
+    minmax(
+      140px,
+      0.45fr
+    );
+
+  gap:
+    var(--space-4);
+
+  margin-bottom:
+    var(--space-6);
+}
+
+
+.booking-desk-input-icon {
+  position: relative;
+}
+
+
+.booking-desk-input-icon > svg {
+  position: absolute;
+
+  top: 50%;
+  left:
+    var(--space-3);
+
+  width: 17px;
+  height: 17px;
+
+  color:
+    var(--color-text-muted);
+
+  pointer-events:
+    none;
+
+  transform:
+    translateY(-50%);
+}
+
+
+.booking-desk-input-icon input {
+  padding-left: 40px;
+}
+
+
+.booking-desk-stay-summary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap:
+    var(--space-1);
+
+  margin-top: 25px;
+
+  min-height:
+    var(--input-height);
+
+  border:
+    1px solid
+    var(--color-border);
+
+  border-radius:
+    var(--radius-md);
+
+  background:
+    var(--color-surface-muted);
+}
+
+
+.booking-desk-stay-summary span {
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-medium);
+}
+
+
+.booking-desk-stay-summary strong {
+  color:
+    var(--color-primary);
+
+  font-size:
+    var(--font-size-lg);
+
+  font-weight:
+    var(--font-weight-extrabold);
+}
+
+
+/* ============================================================
+   ROOM HEADING
+============================================================ */
+
+.booking-desk-room-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap:
+    var(--space-4);
+
+  margin-bottom:
+    var(--space-4);
+}
+
+
+.booking-desk-room-heading > div {
+  min-width: 0;
+}
+
+
+.booking-desk-room-heading h3 {
+  margin: 0;
+
+  color:
+    var(--color-text);
+
+  font-size:
+    var(--font-size-base);
+
+  font-weight:
+    var(--font-weight-bold);
+}
+
+
+.booking-desk-room-heading p {
+  margin:
+    var(--space-1)
+    0
+    0;
+
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    var(--font-size-xs);
+
+  line-height:
+    var(--line-height-normal);
+}
+
+
+.booking-desk-room-heading > span {
+  flex-shrink: 0;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 28px;
+
+  padding:
+    var(--space-1)
+    var(--space-3);
+
+  border:
+    1px solid
+    var(--color-border);
+
+  border-radius:
+    var(--radius-pill);
+
+  background:
+    var(--color-surface-muted);
+
+  color:
+    var(--color-text-secondary);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+/* ============================================================
+   ROOM STATE
+============================================================ */
+
+.booking-desk-room-state {
+  min-height: 120px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding:
+    var(--space-5);
+
+  border:
+    1px dashed
+    var(--color-border-strong);
+
+  border-radius:
+    var(--radius-lg);
+
+  background:
+    var(--color-surface-muted);
+
+  color:
+    var(--color-text-muted);
+
+  text-align:
+    center;
+
+  font-size:
+    var(--font-size-sm);
+}
+
+
+.booking-desk-room-state--error {
+  border-color:
+    var(--color-danger-border);
+
+  background:
+    var(--color-danger-bg);
+
+  color:
+    var(--color-danger);
+}
+
+
+/* ============================================================
+   ROOM GRID
+============================================================ */
+
+.booking-desk-room-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      3,
+      minmax(0, 1fr)
+    );
+
+  gap:
+    var(--space-4);
+}
+
+
+.booking-desk-room {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  padding:
+    var(--space-4);
+
+  border:
+    1px solid
+    var(--color-border);
+
+  border-radius:
+    var(--radius-lg);
+
+  background:
+    var(--color-surface);
+
+  box-shadow:
+    var(--shadow-xs);
+
+  transition:
+    border-color
+      var(--transition-fast),
+    box-shadow
+      var(--transition-fast),
+    transform
+      var(--transition-fast);
+}
+
+
+.booking-desk-room:hover {
+  border-color:
+    var(--color-border-strong);
+
+  box-shadow:
+    var(--shadow-sm);
+
+  transform:
+    translateY(-1px);
+}
+
+
+.booking-desk-room--selected {
+  border-color:
+    var(--color-primary);
+
+  box-shadow:
+    0 0 0 2px
+    var(--color-primary-light);
+}
+
+
+.booking-desk-room__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap:
+    var(--space-3);
+}
+
+
+.booking-desk-room__top > div {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  gap:
+    var(--space-1);
+}
+
+
+.booking-desk-room__top strong {
+  color:
+    var(--color-text);
+
+  font-size:
+    var(--font-size-base);
+
+  font-weight:
+    var(--font-weight-bold);
+}
+
+
+.booking-desk-room__top > div span {
+  overflow: hidden;
+
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    var(--font-size-xs);
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+
+.booking-desk-room__status {
+  flex-shrink: 0;
+
+  display: inline-flex;
+  align-items: center;
+
+  min-height: 24px;
+
+  padding:
+    var(--space-1)
+    var(--space-2);
+
+  border:
+    1px solid
+    var(--color-success-border);
+
+  border-radius:
+    var(--radius-pill);
+
+  background:
+    var(--color-success-bg);
+
+  color:
+    var(--color-success);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+.booking-desk-room__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap:
+    var(--space-2);
+
+  margin-top:
+    var(--space-4);
+}
+
+
+.booking-desk-room__meta span {
+  padding:
+    var(--space-1)
+    var(--space-2);
+
+  border-radius:
+    var(--radius-sm);
+
+  background:
+    var(--color-surface-muted);
+
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    var(--font-size-xs);
+}
+
+
+.booking-desk-room__price {
+  display: flex;
+  align-items: baseline;
+
+  gap:
+    var(--space-1);
+
+  margin:
+    var(--space-4)
+    0;
+}
+
+
+.booking-desk-room__price strong {
+  color:
+    var(--color-text);
+
+  font-size:
+    var(--font-size-lg);
+
+  font-weight:
+    var(--font-weight-extrabold);
+}
+
+
+.booking-desk-room__price span {
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    var(--font-size-xs);
+}
+
+
+.booking-desk-room__button {
+  width: 100%;
+  min-height: 36px;
+
+  margin-top: auto;
+
+  border:
+    1px solid
+    var(--color-primary);
+
+  border-radius:
+    var(--radius-md);
+
+  background:
+    var(--color-white);
+
+  color:
+    var(--color-primary);
+
+  font:
+    inherit;
+
+  font-size:
+    var(--font-size-sm);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  cursor: pointer;
+
+  transition:
+    background-color
+      var(--transition-fast),
+    color
+      var(--transition-fast);
+}
+
+
+.booking-desk-room__button:hover {
+  background:
+    var(--color-primary-light);
+}
+
+
+.booking-desk-room__button--selected {
+  background:
+    var(--color-primary);
+
+  color:
+    var(--color-white);
+}
+
+
+.booking-desk-room__button--selected:hover {
+  background:
+    var(--color-primary-hover);
+}
+
+
+/* ============================================================
+   SELECTED ROOMS
+============================================================ */
+
+.booking-desk-selected {
+  margin-top:
+    var(--space-6);
+
+  overflow: hidden;
+
+  border:
+    1px solid
+    var(--color-border);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+
+.booking-desk-selected > h3 {
+  margin: 0;
+
+  padding:
+    var(--space-3)
+    var(--space-4);
+
+  border-bottom:
+    1px solid
+    var(--color-divider);
+
+  background:
+    var(--color-surface-muted);
+
+  color:
+    var(--color-text);
+
+  font-size:
+    var(--font-size-sm);
+
+  font-weight:
+    var(--font-weight-bold);
+}
+
+
+.booking-desk-selected__row {
+  display: grid;
+
+  grid-template-columns:
+    minmax(
+      180px,
+      1fr
+    )
+    minmax(
+      150px,
+      0.6fr
+    )
+    minmax(
+      140px,
+      0.55fr
+    )
+    auto;
+
+  align-items: center;
+
+  gap:
+    var(--space-4);
+
+  padding:
+    var(--space-4);
+
+  border-bottom:
+    1px solid
+    var(--color-divider);
+}
+
+
+.booking-desk-selected__row:last-child {
+  border-bottom: none;
+}
+
+
+.booking-desk-selected__room {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  gap:
+    var(--space-1);
+}
+
+
+.booking-desk-selected__room strong {
+  color:
+    var(--color-text);
+
+  font-size:
+    var(--font-size-sm);
+
+  font-weight:
+    var(--font-weight-bold);
+}
+
+
+.booking-desk-selected__room span {
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    var(--font-size-xs);
+}
+
+
+.booking-desk-selected__guests {
+  display: grid;
+
+  grid-template-columns:
+    auto
+    64px
+    auto;
+
+  align-items: center;
+
+  gap:
+    var(--space-2);
+}
+
+
+.booking-desk-selected__guests label,
+.booking-desk-selected__guests span {
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    var(--font-size-xs);
+}
+
+
+.booking-desk-selected__guests input {
+  width: 64px;
+  height: 34px;
+
+  box-sizing:
+    border-box;
+
+  border:
+    1px solid
+    var(--color-border);
+
+  border-radius:
+    var(--radius-sm);
+
+  outline:
+    none;
+
+  background:
+    var(--color-white);
+
+  color:
+    var(--color-text);
+
+  text-align:
+    center;
+
+  font:
+    inherit;
+
+  font-size:
+    var(--font-size-sm);
+}
+
+
+.booking-desk-selected__guests input:focus {
+  border-color:
+    var(--color-primary);
+
+  box-shadow:
+    0 0 0 3px
+    rgba(13, 27, 75, 0.1);
+}
+
+
+.booking-desk-selected__amount {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+
+  gap:
+    var(--space-1);
+}
+
+
+.booking-desk-selected__amount span {
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    var(--font-size-xs);
+}
+
+
+.booking-desk-selected__amount strong {
+  color:
+    var(--color-text);
+
+  font-size:
+    var(--font-size-sm);
+
+  font-weight:
+    var(--font-weight-bold);
+}
+
+
+.booking-desk-selected__remove {
+  width: 32px;
+  height: 32px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  border:
+    1px solid
+    var(--color-danger-border);
+
+  border-radius:
+    var(--radius-sm);
+
+  background:
+    var(--color-danger-bg);
+
+  color:
+    var(--color-danger);
+
+  cursor: pointer;
+}
+
+
+.booking-desk-selected__remove svg {
+  width: 15px;
+  height: 15px;
+}
+
+
+/* ============================================================
+   READ ONLY PAYMENT FIELD
+============================================================ */
+
+.booking-desk-readonly-field {
+  min-height:
+    var(--input-height);
+
+  display: flex;
+  align-items: center;
+
+  gap:
+    var(--space-2);
+
+  padding:
+    0
+    var(--space-3);
+
+  border:
+    1px solid
+    var(--color-border);
+
+  border-radius:
+    var(--radius-md);
+
+  background:
+    var(--color-surface-muted);
+
+  color:
+    var(--color-text-secondary);
+
+  font-size:
+    var(--font-size-sm);
+
+  text-transform:
+    capitalize;
+}
+
+
+.booking-desk-readonly-field svg {
+  width: 16px;
+  height: 16px;
+
+  color:
+    var(--color-primary);
+}
+
+
+/* ============================================================
+   PRICE SUMMARY
+============================================================ */
+
+.booking-desk-price-summary {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      4,
+      minmax(0, 1fr)
+    );
+
+  gap:
+    var(--space-3);
+
+  margin-top:
+    var(--space-6);
+}
+
+
+.booking-desk-price-summary > div {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  gap:
+    var(--space-1);
+
+  padding:
+    var(--space-4);
+
+  border:
+    1px solid
+    var(--color-border);
+
+  border-radius:
+    var(--radius-md);
+
+  background:
+    var(--color-surface-muted);
+}
+
+
+.booking-desk-price-summary span {
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    var(--font-size-xs);
+
+  font-weight:
+    var(--font-weight-medium);
+}
+
+
+.booking-desk-price-summary strong {
+  color:
+    var(--color-text);
+
+  font-size:
+    var(--font-size-lg);
+
+  font-weight:
+    var(--font-weight-extrabold);
+}
+
+
+.booking-desk-price-summary__total {
+  border-color:
+    var(--color-primary) !important;
+
+  background:
+    var(--color-primary-light) !important;
+}
+
+
+.booking-desk-price-summary__total strong {
+  color:
+    var(--color-primary);
+}
+
+
+/* ============================================================
+   REVIEW
+============================================================ */
+
+.booking-desk-review-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      2,
+      minmax(0, 1fr)
+    );
+
+  gap:
+    var(--space-4);
+}
+
+
+.booking-desk-review-card,
+.booking-desk-review-rooms,
+.booking-desk-review-request {
+  overflow: hidden;
+
+  border:
+    1px solid
+    var(--color-border);
+
+  border-radius:
+    var(--radius-lg);
+
+  background:
+    var(--color-surface);
+}
+
+
+.booking-desk-review-card h3,
+.booking-desk-review-rooms > h3,
+.booking-desk-review-request h3 {
+  margin: 0;
+
+  padding:
+    var(--space-3)
+    var(--space-4);
+
+  border-bottom:
+    1px solid
+    var(--color-divider);
+
+  background:
+    var(--color-surface-muted);
+
+  color:
+    var(--color-text);
+
+  font-size:
+    var(--font-size-sm);
+
+  font-weight:
+    var(--font-weight-bold);
+}
+
+
+.booking-desk-review-card > div {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap:
+    var(--space-3);
+
+  padding:
+    var(--space-3)
+    var(--space-4);
+
+  border-bottom:
+    1px solid
+    var(--color-divider);
+}
+
+
+.booking-desk-review-card > div:last-child {
+  border-bottom: none;
+}
+
+
+.booking-desk-review-card span {
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    var(--font-size-sm);
+}
+
+
+.booking-desk-review-card strong {
+  max-width: 65%;
+
+  color:
+    var(--color-text);
+
+  font-size:
+    var(--font-size-sm);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  text-align:
+    right;
+
+  word-break:
+    break-word;
+}
+
+
+.booking-desk-review-rooms {
+  margin-top:
+    var(--space-4);
+}
+
+
+.booking-desk-review-room {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap:
+    var(--space-4);
+
+  padding:
+    var(--space-4);
+
+  border-bottom:
+    1px solid
+    var(--color-divider);
+}
+
+
+.booking-desk-review-room > div {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  gap:
+    var(--space-1);
+}
+
+
+.booking-desk-review-room > div:last-child {
+  align-items:
+    flex-end;
+
+  text-align:
+    right;
+}
+
+
+.booking-desk-review-room strong {
+  color:
+    var(--color-text);
+
+  font-size:
+    var(--font-size-sm);
+
+  font-weight:
+    var(--font-weight-bold);
+}
+
+
+.booking-desk-review-room span {
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    var(--font-size-xs);
+}
+
+
+.booking-desk-review-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap:
+    var(--space-4);
+
+  padding:
+    var(--space-4);
+
+  background:
+    var(--color-primary-light);
+}
+
+
+.booking-desk-review-total span {
+  color:
+    var(--color-primary);
+
+  font-size:
+    var(--font-size-sm);
+
+  font-weight:
+    var(--font-weight-semibold);
+}
+
+
+.booking-desk-review-total strong {
+  color:
+    var(--color-primary);
+
+  font-size:
+    var(--font-size-lg);
+
+  font-weight:
+    var(--font-weight-extrabold);
+}
+
+
+.booking-desk-review-request {
+  margin-top:
+    var(--space-4);
+}
+
+
+.booking-desk-review-request p {
+  margin: 0;
+
+  padding:
+    var(--space-4);
+
+  color:
+    var(--color-text-secondary);
+
+  font-size:
+    var(--font-size-sm);
+
+  line-height:
+    var(--line-height-relaxed);
+
+  white-space:
+    pre-wrap;
+
+  word-break:
+    break-word;
+}
+
+
+.booking-desk-review-note {
+  margin-top:
+    var(--space-4);
+
+  padding:
+    var(--space-3)
+    var(--space-4);
+
+  border:
+    1px solid
+    var(--color-info-border);
+
+  border-radius:
+    var(--radius-md);
+
+  background:
+    var(--color-info-bg);
+
+  color:
+    var(--color-info);
+
+  font-size:
+    var(--font-size-xs);
+
+  line-height:
+    var(--line-height-normal);
+}
+
+
+.booking-desk-capitalize {
+  text-transform:
+    capitalize;
+}
+
+
+/* ============================================================
+   FOOTER
+============================================================ */
+
+.booking-desk-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap:
+    var(--space-4);
+
+  padding:
+    var(--space-4)
+    var(--space-6);
+
+  border-top:
+    1px solid
+    var(--color-divider);
+
+  background:
+    var(--color-surface-muted);
+}
+
+
+.booking-desk-footer__right {
+  display: flex;
+  align-items: center;
+
+  gap:
+    var(--space-3);
+}
+
+
+/* ============================================================
+   BUTTONS
+============================================================ */
+
+.booking-desk-btn {
+  min-height: 38px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap:
+    var(--space-2);
+
+  padding:
+    var(--space-2)
+    var(--space-4);
+
+  border-radius:
+    var(--radius-md);
+
+  font:
+    inherit;
+
+  font-size:
+    var(--font-size-sm);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  cursor: pointer;
+
+  transition:
+    background-color
+      var(--transition-fast),
+    border-color
+      var(--transition-fast),
+    color
+      var(--transition-fast),
+    opacity
+      var(--transition-fast);
+}
+
+
+.booking-desk-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+
+.booking-desk-btn--primary {
+  border:
+    1px solid
+    var(--color-primary);
+
+  background:
+    var(--color-primary);
+
+  color:
+    var(--color-white);
+}
+
+
+.booking-desk-btn--primary:hover:not(:disabled) {
+  border-color:
+    var(--color-primary-hover);
+
+  background:
+    var(--color-primary-hover);
+}
+
+
+.booking-desk-btn--secondary {
+  border:
+    1px solid
+    var(--color-border);
+
+  background:
+    var(--color-white);
+
+  color:
+    var(--color-text-secondary);
+}
+
+
+.booking-desk-btn--secondary:hover:not(:disabled) {
+  border-color:
+    var(--color-primary);
+
+  color:
+    var(--color-primary);
+}
+
+
+.booking-desk-btn--ghost {
+  border:
+    1px solid
+    transparent;
+
+  background:
+    transparent;
+
+  color:
+    var(--color-text-muted);
+}
+
+
+.booking-desk-btn--ghost:hover:not(:disabled) {
+  background:
+    var(--color-surface-hover);
+
+  color:
+    var(--color-text);
+}
+
+
+.booking-desk-btn:disabled {
+  opacity: 0.55;
+
+  cursor:
+    not-allowed;
+}
+
+
+/* ============================================================
+   LOADING / LOAD ERROR
+============================================================ */
+
+.booking-desk-state {
+  min-height: 360px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border:
+    1px solid
+    var(--color-border);
+
+  border-radius:
+    var(--radius-lg);
+
+  background:
+    var(--color-surface);
+
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    var(--font-size-sm);
+}
+
+
+.booking-desk-load-error {
+  max-width: 620px;
+
+  margin:
+    var(--space-10)
+    auto;
+
+  padding:
+    var(--space-7);
+
+  border:
+    1px solid
+    var(--color-danger-border);
+
+  border-radius:
+    var(--radius-lg);
+
+  background:
+    var(--color-surface);
+
+  box-shadow:
+    var(--shadow-sm);
+
+  text-align:
+    center;
+}
+
+
+.booking-desk-load-error h2 {
+  margin: 0;
+
+  color:
+    var(--color-text);
+
+  font-size:
+    var(--font-size-xl);
+}
+
+
+.booking-desk-load-error p {
+  margin:
+    var(--space-3)
+    0
+    var(--space-5);
+
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    var(--font-size-sm);
+
+  line-height:
+    var(--line-height-normal);
+}
+
+
+.booking-desk-load-error button {
+  min-height: 38px;
+
+  padding:
+    var(--space-2)
+    var(--space-4);
+
+  border:
+    1px solid
+    var(--color-primary);
+
+  border-radius:
+    var(--radius-md);
+
+  background:
+    var(--color-primary);
+
+  color:
+    var(--color-white);
+
+  font:
+    inherit;
+
+  font-size:
+    var(--font-size-sm);
+
+  font-weight:
+    var(--font-weight-semibold);
+
+  cursor: pointer;
+}
+
+
+/* ============================================================
+   SUCCESS
+============================================================ */
+
+.booking-desk-success {
+  max-width: 720px;
+
+  margin:
+    var(--space-8)
+    auto;
+
+  padding:
+    var(--space-8);
+
+  border:
+    1px solid
+    var(--color-border);
+
+  border-radius:
+    var(--radius-xl);
+
+  background:
+    var(--color-surface);
+
+  box-shadow:
+    var(--shadow-sm);
+
+  text-align:
+    center;
+}
+
+
+.booking-desk-success__icon {
+  width: 62px;
+  height: 62px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin:
+    0
+    auto
+    var(--space-4);
+
+  border-radius:
+    var(--radius-pill);
+
+  background:
+    var(--color-success-bg);
+
+  color:
+    var(--color-success);
+}
+
+
+.booking-desk-success__icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+
+.booking-desk-success h1 {
+  margin: 0;
+
+  color:
+    var(--color-text);
+
+  font-size:
+    var(--font-size-2xl);
+
+  font-weight:
+    var(--font-weight-bold);
+}
+
+
+.booking-desk-success > p {
+  margin:
+    var(--space-2)
+    0
+    0;
+
+  color:
+    var(--color-text-muted);
+
+  font-size:
+    var(--font-size-sm);
+}
+
+
+.booking-desk-success__bookings {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      2,
+      minmax(0, 1fr)
+    );
+
+  gap:
+    var(--space-3);
+
+  margin-top:
+    var(--space-5);
+
+  text-align:
+    left;
+}
+
+
+.booking-desk-success__bookings > div {
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap:
+    var(--space-3);
+
+  padding:
+    var(--space-3)
+    var(--space-4);
+
+  border:
+    1px solid
+    var(--color-success-border);
+
+  border-radius:
+    var(--radius-md);
+
+  background:
+    var(--color-success-bg);
+}
+
+
+.booking-desk-success__bookings strong {
+  color:
+    var(--color-success);
+
+  font-size:
+    var(--font-size-sm);
+}
+
+
+.booking-desk-success__bookings span {
+  color:
+    var(--color-text-secondary);
+
+  font-size:
+    var(--font-size-xs);
+}
+
+
+.booking-desk-success__actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap:
+    var(--space-3);
+
+  margin-top:
+    var(--space-6);
+}
+
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+
+@media (max-width: 1200px) {
+
+  .booking-desk-room-grid {
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(0, 1fr)
+      );
+  }
+
+
+  .booking-desk-selected__row {
+    grid-template-columns:
+      minmax(
+        150px,
+        1fr
+      )
+      minmax(
+        140px,
+        0.7fr
+      )
+      minmax(
+        120px,
+        0.55fr
+      )
+      auto;
+  }
+}
+
+
+@media (max-width: 900px) {
+
+  .booking-desk-steps {
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(0, 1fr)
+      );
+
+    gap:
+      var(--space-4);
+  }
+
+
+  .booking-desk-step:not(:last-child)::after {
+    display: none;
+  }
+
+
+  .booking-desk-stay-grid {
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(0, 1fr)
+      );
+  }
+
+
+  .booking-desk-stay-summary {
+    grid-column:
+      1 / -1;
+
+    margin-top: 0;
+  }
+
+
+  .booking-desk-selected__row {
+    grid-template-columns:
+      1fr
+      auto;
+  }
+
+
+  .booking-desk-selected__guests {
+    justify-self:
+      end;
+  }
+
+
+  .booking-desk-selected__amount {
+    align-items:
+      flex-start;
+  }
+
+
+  .booking-desk-selected__remove {
+    justify-self:
+      end;
+  }
+
+
+  .booking-desk-price-summary {
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(0, 1fr)
+      );
+  }
+}
+
+
+@media (max-width: 640px) {
+
+  .booking-desk-page {
+    padding-top:
+      var(--space-4);
+  }
+
+
+  .booking-desk-header {
+    align-items:
+      stretch;
+
+    flex-direction:
+      column;
+  }
+
+
+  .booking-desk-back-link {
+    width: 100%;
+  }
+
+
+  .booking-desk-steps {
+    grid-template-columns:
+      1fr;
+
+    padding:
+      var(--space-3)
+      var(--space-4);
+  }
+
+
+  .booking-desk-step {
+    min-height: 34px;
+  }
+
+
+  .booking-desk-section {
+    min-height: auto;
+
+    padding:
+      var(--space-4);
+  }
+
+
+  .booking-desk-form-grid,
+  .booking-desk-stay-grid,
+  .booking-desk-room-grid,
+  .booking-desk-price-summary,
+  .booking-desk-review-grid,
+  .booking-desk-success__bookings {
+    grid-template-columns:
+      1fr;
+  }
+
+
+  .booking-desk-room-heading {
+    flex-direction:
+      column;
+  }
+
+
+  .booking-desk-selected__row {
+    grid-template-columns:
+      1fr;
+
+    align-items:
+      flex-start;
+  }
+
+
+  .booking-desk-selected__guests {
+    justify-self:
+      start;
+  }
+
+
+  .booking-desk-selected__amount {
+    align-items:
+      flex-start;
+  }
+
+
+  .booking-desk-selected__remove {
+    justify-self:
+      start;
+  }
+
+
+  .booking-desk-review-card > div {
+    flex-direction:
+      column;
+
+    gap:
+      var(--space-1);
+  }
+
+
+  .booking-desk-review-card strong {
+    max-width: 100%;
+
+    text-align:
+      left;
+  }
+
+
+  .booking-desk-review-room {
+    align-items:
+      flex-start;
+
+    flex-direction:
+      column;
+  }
+
+
+  .booking-desk-review-room > div:last-child {
+    align-items:
+      flex-start;
+
+    text-align:
+      left;
+  }
+
+
+  .booking-desk-footer {
+    align-items:
+      stretch;
+
+    flex-direction:
+      column;
+
+    padding:
+      var(--space-4);
+  }
+
+
+  .booking-desk-footer > div,
+  .booking-desk-footer__right {
+    width: 100%;
+  }
+
+
+  .booking-desk-footer__right {
+    align-items:
+      stretch;
+
+    flex-direction:
+      column-reverse;
+  }
+
+
+  .booking-desk-btn {
+    width: 100%;
+  }
+
+
+  .booking-desk-success {
+    margin:
+      var(--space-4)
+      0;
+
+    padding:
+      var(--space-5);
+  }
+
+
+  .booking-desk-success__actions {
+    align-items:
+      stretch;
+
+    flex-direction:
+      column;
+  }
+}
+
+
+/* ============================================================
+   REDUCED MOTION
+============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .booking-desk-room,
+  .booking-desk-back-link,
+  .booking-desk-btn {
+    transition: none;
+  }
+
+
+  .booking-desk-room:hover {
+    transform: none;
+  }
+}
+
+/* ============================================================
+   FINAL BOOKING DESK HEADING CONSISTENCY V2
+============================================================ */
+
+/*
+   DEFAULT BOOKING DESK
+
+   Topbar already shows "Booking Desk".
+   Match the /bookings intro pattern:
+   context label -> description -> action.
+*/
+.booking-desk-header--default
+> div:first-child::before {
+  content: "RESERVATION WORKFLOW";
+
+  display: block;
+
+  margin-bottom: 5px;
+
+  color: var(--color-text-muted);
+
+  font-size: 11px;
+  line-height: 1.3;
+
+  font-weight: 700;
+
+  letter-spacing: 0.06em;
+
+  text-transform: uppercase;
+}
+
+
+.booking-desk-header--default h1 {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  padding: 0;
+  margin: -1px;
+
+  overflow: hidden;
+
+  clip: rect(0, 0, 0, 0);
+
+  white-space: nowrap;
+
+  border: 0;
+}
+
+
+/*
+   Edit Reservation / Add Room are meaningful titles
+   and therefore remain visible.
+*/
+.booking-desk-header:not(.booking-desk-header--default) h1 {
+  margin: 0;
+
+  color: var(--color-text);
+
+  font-size: 22px;
+  line-height: 1.2;
+
+  font-weight: 800;
+
+  letter-spacing: -0.02em;
+}
+
+
+.booking-desk-header p {
+  max-width: 760px;
+
+  margin-top: 5px;
+  margin-bottom: 0;
+
+  color: var(--color-text-muted);
+
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+
+.booking-desk-header {
+  display: flex;
+
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: var(--space-4);
+
+  margin-bottom: var(--space-5);
+}
+
+
+.booking-desk-header
+> div:first-child {
+  flex: 1 1 auto;
+
+  min-width: 0;
+}
+
+
+.booking-desk-back-link {
+  flex: 0 0 auto;
+
+  min-height: 40px;
+
+  white-space: nowrap;
+}
+
+
+@media (max-width: 760px) {
+
+  .booking-desk-header {
+    flex-direction: column;
+
+    align-items: stretch;
+  }
+
+
+  .booking-desk-back-link {
+    width: 100%;
+  }
+}
+
+
+/* UI-BD1 BOOKING DESK RESPONSIVE REDESIGN */
+
+
+/* ============================================================
+   PAGE FOUNDATION
+============================================================ */
+
+.booking-desk-page {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+
+  /*
+   * AdminWorkspaceLayout already owns the page's horizontal
+   * gutter. Do not apply a second horizontal page inset.
+   */
+  padding:
+    0
+    0
+    var(--page-padding);
+}
+
+
+.booking-desk-page *,
+.booking-desk-page *::before,
+.booking-desk-page *::after {
+  box-sizing: border-box;
+}
+
+
+/* ============================================================
+   PAGE HEADER
+============================================================ */
+
+.booking-desk-header {
+  margin-bottom: 16px;
+}
+
+
+.booking-desk-header h1 {
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+
+.booking-desk-header p {
+  margin-top: 5px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+
+/* ============================================================
+   STEPPER
+============================================================ */
+
+.booking-desk-steps {
+  gap: 10px;
+
+  margin-bottom: 16px;
+
+  padding: 14px 16px;
+
+  border-radius: 12px;
+}
+
+
+.booking-desk-step {
+  min-width: 0;
+}
+
+
+.booking-desk-step__label {
+  font-size: 12px;
+}
+
+
+/* ============================================================
+   MAIN WORKFLOW CARD
+============================================================ */
+
+.booking-desk-card {
+  overflow: visible;
+
+  border-radius: 12px;
+}
+
+
+.booking-desk-section {
+  min-height: 0;
+
+  padding: 20px;
+}
+
+
+.booking-desk-section__header {
+  margin-bottom: 18px;
+}
+
+
+.booking-desk-eyebrow {
+  margin-bottom: 4px;
+
+  font-size: 11px;
+}
+
+
+.booking-desk-section__header h2 {
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+
+.booking-desk-section__header p {
+  margin-top: 5px;
+
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+
+/* ============================================================
+   STANDARD CONTROLS
+============================================================ */
+
+.booking-desk-field {
+  gap: 6px;
+}
+
+
+.booking-desk-field label {
+  font-size: 12px;
+}
+
+
+.booking-desk-field input,
+.booking-desk-field select {
+  min-height: 40px;
+}
+
+
+.booking-desk-btn {
+  min-height: 40px;
+}
+
+
+/* ============================================================
+   AVAILABLE ROOM GRID
+============================================================ */
+
+.booking-desk-room-grid {
+  gap: 14px;
+}
+
+
+.booking-desk-room {
+  padding: 16px;
+
+  border-radius: 10px;
+}
+
+
+.booking-desk-room__top > div {
+  gap: 4px;
+}
+
+
+.booking-desk-room__top strong {
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+
+.booking-desk-room__top > div span {
+  font-size: 12px;
+}
+
+
+.booking-desk-room__meta {
+  margin-top: 13px;
+}
+
+
+.booking-desk-room__price {
+  margin:
+    14px
+    0;
+}
+
+
+.booking-desk-room__button {
+  min-height: 40px;
+}
+
+
+/* ============================================================
+   SELECTED ROOMS WRAPPER
+============================================================ */
+
+.booking-desk-selected {
+  margin-top: 20px;
+
+  overflow: hidden;
+
+  border:
+    1px solid
+    var(--color-border);
+
+  border-radius: 12px;
+
+  background:
+    var(--color-white);
+}
+
+
+.booking-desk-selected > h3 {
+  display: block;
+
+  margin: 0;
+
+  padding:
+    14px
+    18px;
+
+  border-bottom:
+    1px solid
+    var(--color-divider);
+
+  background:
+    var(--color-surface-muted);
+
+  color:
+    var(--color-text);
+
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+
+/* ============================================================
+   OCCUPANCY ROOM CARD
+============================================================ */
+
+.booking-desk-occupancy-card {
+  min-width: 0;
+
+  border-bottom:
+    1px solid
+    var(--color-divider);
+
+  background:
+    var(--color-white);
+}
+
+
+.booking-desk-occupancy-card:last-child {
+  border-bottom: 0;
+}
+
+
+/* ============================================================
+   ROOM CARD HEADER
+============================================================ */
+
+.booking-desk-occupancy-card__header {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    auto
+    auto;
+
+  align-items: center;
+
+  gap: 16px;
+
+  padding:
+    16px
+    18px;
+
+  background:
+    var(--color-white);
+}
+
+
+.booking-desk-occupancy-card__header > div:first-child {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+}
+
+
+.booking-desk-occupancy-card__header > div:first-child > strong {
+  display: block;
+
+  color:
+    var(--color-text);
+
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+
+.booking-desk-occupancy-card__header > div:first-child > span {
+  display: block;
+
+  overflow: hidden;
+
+  color:
+    var(--color-text-muted);
+
+  font-size: 12px;
+  line-height: 1.4;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+/* ============================================================
+   ROOM SUMMARY
+============================================================ */
+
+.booking-desk-occupancy-card__summary {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  gap: 12px;
+
+  min-width: 0;
+}
+
+
+.booking-desk-occupancy-card__summary > span {
+  display: block;
+
+  padding:
+    5px
+    9px;
+
+  border-radius: 999px;
+
+  background:
+    var(--color-surface-muted);
+
+  color:
+    var(--color-text-muted);
+
+  font-size: 11px;
+  font-weight: 600;
+
+  white-space: nowrap;
+}
+
+
+.booking-desk-occupancy-card__summary > strong {
+  display: block;
+
+  color:
+    var(--color-text);
+
+  font-size: 14px;
+  font-weight: 700;
+
+  white-space: nowrap;
+}
+
+
+.booking-desk-selected__remove {
+  flex: 0 0 auto;
+}
+
+
+/* ============================================================
+   ROOM INTERNAL SECTION
+============================================================ */
+
+.booking-desk-occupancy-primary {
+  min-width: 0;
+
+  padding:
+    16px
+    18px;
+
+  border-top:
+    1px solid
+    var(--color-divider);
+
+  background:
+    var(--color-white);
+}
+
+
+.booking-desk-occupancy-primary > div {
+  min-width: 0;
+}
+
+
+/* ============================================================
+   ROOM STAY / GUEST SECTION HEADINGS
+============================================================ */
+
+.booking-desk-occupancy-guests__heading {
+  display: flex;
+
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 16px;
+
+  width: 100%;
+}
+
+
+.booking-desk-occupancy-guests__heading > div {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+}
+
+
+.booking-desk-occupancy-guests__heading > div > strong {
+  display: block;
+
+  color:
+    var(--color-text);
+
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+
+.booking-desk-occupancy-guests__heading > div > span {
+  display: block;
+
+  color:
+    var(--color-text-muted);
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+
+/* ============================================================
+   ROOM-SPECIFIC FORM GRID
+============================================================ */
+
+.booking-desk-occupant__grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      2,
+      minmax(0, 1fr)
+    );
+
+  gap: 14px;
+
+  margin-top: 14px;
+}
+
+
+/* ============================================================
+   PRIMARY GUEST
+============================================================ */
+
+.booking-desk-occupancy-check {
+  display: inline-flex;
+
+  align-items: flex-start;
+
+  gap: 9px;
+
+  color:
+    var(--color-text);
+
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+
+.booking-desk-occupancy-check input {
+  flex: 0 0 auto;
+
+  margin-top: 2px;
+}
+
+
+.booking-desk-occupancy-primary > div > strong {
+  display: block;
+
+  margin-top: 8px;
+
+  color:
+    var(--color-text);
+
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+
+.booking-desk-occupancy-primary > small {
+  display: block;
+
+  margin-top: 7px;
+
+  color:
+    var(--color-text-muted);
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+
+/* ============================================================
+   ACCOMPANYING GUESTS
+============================================================ */
+
+.booking-desk-occupancy-guests {
+  min-width: 0;
+
+  padding:
+    16px
+    18px;
+
+  border-top:
+    1px solid
+    var(--color-divider);
+
+  background:
+    var(--color-white);
+}
+
+
+.booking-desk-occupancy-guests
+.booking-desk-room-state {
+  margin-top: 14px;
+}
+
+
+/* ============================================================
+   INDIVIDUAL GUEST CARD
+============================================================ */
+
+.booking-desk-occupant {
+  min-width: 0;
+
+  margin-top: 14px;
+
+  padding: 14px;
+
+  border:
+    1px solid
+    var(--color-border);
+
+  border-radius: 10px;
+
+  background:
+    var(--color-surface-muted);
+}
+
+
+.booking-desk-occupant__header {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  margin-bottom: 12px;
+}
+
+
+.booking-desk-occupant__header > strong {
+  display: block;
+
+  color:
+    var(--color-text);
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+
+/* ============================================================
+   LEGACY GUEST COUNT
+============================================================ */
+
+.booking-desk-occupancy-legacy {
+  padding:
+    16px
+    18px;
+
+  border-top:
+    1px solid
+    var(--color-divider);
+
+  background:
+    var(--color-white);
+}
+
+
+.booking-desk-occupancy-legacy > p {
+  margin:
+    0
+    0
+    12px;
+
+  color:
+    var(--color-text-muted);
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+
+/* ============================================================
+   ROOM PRICE BREAKDOWN
+============================================================ */
+
+.booking-desk-occupancy-price {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: 12px;
+
+  padding:
+    14px
+    18px;
+
+  border-top:
+    1px solid
+    var(--color-divider);
+
+  background:
+    var(--color-surface-muted);
+}
+
+
+.booking-desk-occupancy-price > div {
+  min-width: 0;
+}
+
+
+.booking-desk-occupancy-price span {
+  display: block;
+
+  color:
+    var(--color-text-muted);
+
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+
+.booking-desk-occupancy-price strong {
+  display: block;
+
+  margin-top: 3px;
+
+  color:
+    var(--color-text);
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+
+.booking-desk-occupancy-price__total {
+  margin-left: auto;
+
+  text-align: right;
+}
+
+
+.booking-desk-occupancy-price__total strong {
+  color:
+    var(--color-primary);
+
+  font-size: 15px;
+}
+
+
+/* ============================================================
+   EMPTY / ERROR STATES INSIDE ROOM
+============================================================ */
+
+.booking-desk-occupancy-card
+.booking-desk-room-state {
+  margin:
+    14px
+    18px;
+
+  min-height: 90px;
+}
+
+
+/* ============================================================
+   WORKFLOW FOOTER
+============================================================ */
+
+.booking-desk-footer {
+  padding:
+    14px
+    20px;
+
+  background:
+    var(--color-white);
+}
+
+
+.booking-desk-footer__right {
+  gap: 8px;
+}
+
+
+/* ============================================================
+   TABLET
+============================================================ */
+
+@media (max-width: 1100px) {
+
+  .booking-desk-room-grid {
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(0, 1fr)
+      );
+  }
+
+
+  .booking-desk-occupancy-card__header {
+    grid-template-columns:
+      minmax(0, 1fr)
+      auto;
+  }
+
+
+  .booking-desk-occupancy-card__summary {
+    grid-column:
+      1 / -1;
+
+    justify-content:
+      flex-start;
+  }
+
+
+  .booking-desk-occupancy-card__header
+  > .booking-desk-selected__remove {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+
+/* ============================================================
+   MOBILE
+============================================================ */
+
+@media (max-width: 768px) {
+
+  .booking-desk-page {
+    padding-bottom: 20px;
+  }
+
+
+  .booking-desk-header {
+    align-items: stretch;
+
+    flex-direction: column;
+
+    gap: 12px;
+  }
+
+
+  .booking-desk-back-link {
+    width: 100%;
+  }
+
+
+  .booking-desk-steps {
+    grid-template-columns:
+      1fr;
+
+    gap: 4px;
+
+    padding: 10px;
+  }
+
+
+  .booking-desk-step {
+    min-height: 38px;
+
+    padding:
+      4px
+      6px;
+  }
+
+
+  .booking-desk-step:not(:last-child)::after {
+    display: none;
+  }
+
+
+  .booking-desk-section {
+    padding: 14px;
+  }
+
+
+  .booking-desk-section__header {
+    align-items: stretch;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    margin-bottom: 14px;
+  }
+
+
+  .booking-desk-form-grid,
+  .booking-desk-stay-grid,
+  .booking-desk-room-grid,
+  .booking-desk-review-grid,
+  .booking-desk-price-summary {
+    grid-template-columns:
+      1fr;
+  }
+
+
+  .booking-desk-room {
+    padding: 14px;
+  }
+
+
+  .booking-desk-selected {
+    margin-top: 16px;
+  }
+
+
+  .booking-desk-selected > h3 {
+    padding:
+      13px
+      14px;
+
+    font-size: 14px;
+  }
+
+
+  .booking-desk-occupancy-card__header {
+    grid-template-columns:
+      minmax(0, 1fr)
+      auto;
+
+    gap: 10px;
+
+    padding:
+      14px;
+  }
+
+
+  .booking-desk-occupancy-card__header
+  > div:first-child
+  > span {
+    white-space: normal;
+  }
+
+
+  .booking-desk-occupancy-card__summary {
+    grid-column:
+      1 / -1;
+
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(0, 1fr)
+      );
+
+    gap: 7px;
+
+    padding-top: 10px;
+
+    border-top:
+      1px solid
+      var(--color-divider);
+  }
+
+
+  .booking-desk-occupancy-card__summary
+  > span {
+    white-space: normal;
+
+    text-align: center;
+  }
+
+
+  .booking-desk-occupancy-card__summary
+  > strong {
+    grid-column:
+      1 / -1;
+
+    text-align: left;
+  }
+
+
+  .booking-desk-occupancy-primary,
+  .booking-desk-occupancy-guests,
+  .booking-desk-occupancy-legacy {
+    padding:
+      14px;
+  }
+
+
+  .booking-desk-occupancy-guests__heading {
+    align-items: stretch;
+
+    flex-direction: column;
+
+    gap: 10px;
+  }
+
+
+  .booking-desk-occupancy-guests__heading
+  .booking-desk-btn {
+    width: 100%;
+  }
+
+
+  .booking-desk-occupant__grid {
+    grid-template-columns:
+      1fr;
+
+    gap: 11px;
+  }
+
+
+  .booking-desk-occupant {
+    padding: 12px;
+  }
+
+
+  .booking-desk-selected__guests {
+    grid-template-columns:
+      1fr
+      72px
+      auto;
+
+    width: 100%;
+  }
+
+
+  .booking-desk-occupancy-price {
+    align-items: stretch;
+
+    flex-direction: column;
+
+    padding:
+      13px
+      14px;
+  }
+
+
+  .booking-desk-occupancy-price__total {
+    width: 100%;
+
+    margin-left: 0;
+
+    padding-top: 10px;
+
+    border-top:
+      1px solid
+      var(--color-divider);
+
+    text-align: left;
+  }
+
+
+  .booking-desk-footer {
+    align-items: stretch;
+
+    flex-direction: column;
+
+    padding: 12px;
+  }
+
+
+  .booking-desk-footer > div,
+  .booking-desk-footer__right {
+    width: 100%;
+  }
+
+
+  .booking-desk-footer__right {
+    align-items: stretch;
+
+    flex-direction: column-reverse;
+
+    gap: 8px;
+  }
+
+
+  .booking-desk-footer
+  .booking-desk-btn {
+    width: 100%;
+  }
+
+
+  .booking-desk-review-card > div,
+  .booking-desk-review-room {
+    align-items: flex-start;
+
+    flex-direction: column;
+
+    gap: 5px;
+  }
+
+
+  .booking-desk-review-card strong,
+  .booking-desk-review-room > div:last-child {
+    max-width: 100%;
+
+    text-align: left;
+  }
+}
+
+
+/* ============================================================
+   SMALL MOBILE
+============================================================ */
+
+@media (max-width: 420px) {
+
+  .booking-desk-occupancy-card__summary {
+    grid-template-columns:
+      1fr;
+  }
+
+
+  .booking-desk-occupancy-card__summary
+  > strong {
+    grid-column:
+      auto;
+  }
+
+
+  .booking-desk-selected__guests {
+    grid-template-columns:
+      1fr;
+  }
+
+
+  .booking-desk-selected__guests input {
+    width: 100%;
+  }
+}
+
+
+/* UI-BD1-R1 EXTRA BED ROW FIX */
+
+.booking-desk-extra-bed {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap:
+    8px
+    14px;
+
+  margin-top: 12px;
+
+  padding-top: 12px;
+
+  border-top:
+    1px solid
+    var(--color-divider);
+}
+
+
+.booking-desk-extra-bed
+.booking-desk-occupancy-check {
+  flex: 0 0 auto;
+
+  margin: 0;
+}
+
+
+.booking-desk-extra-bed > small {
+  flex:
+    1
+    1
+    240px;
+
+  display: block;
+
+  margin: 0;
+
+  color:
+    var(--color-text-muted);
+
+  font-size: 11px;
+
+  line-height: 1.5;
+}
+
+
+.booking-desk-extra-bed
+.booking-desk-occupancy-check
+span {
+  margin: 0;
+
+  color:
+    var(--color-text);
+
+  font-size: 12px;
+
+  font-weight: 600;
+}
+
+
+@media (max-width: 640px) {
+
+  .booking-desk-extra-bed {
+    align-items: flex-start;
+
+    flex-direction: column;
+
+    gap: 7px;
+  }
+
+
+  .booking-desk-extra-bed > small {
+    width: 100%;
+
+    flex:
+      0
+      0
+      auto;
+  }
+
+
+  .booking-desk-extra-bed
+  .booking-desk-occupancy-check {
+    width: 100%;
+  }
+}
+
+
+/* UI-BD2 GUEST PAYMENT REVIEW REDESIGN */
+
+
+/* ============================================================
+   GUEST / RESERVATION CONTACT
+============================================================ */
+
+.booking-desk-customer-found {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  margin-bottom: 18px;
+  padding: 14px 16px;
+
+  border: 1px solid #bbf7d0;
+  border-radius: 10px;
+
+  background: #f0fdf4;
+}
+
+
+.booking-desk-customer-found > svg {
+  flex: 0 0 auto;
+}
+
+
+.booking-desk-customer-found > div:first-of-type {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+
+.booking-desk-customer-found strong {
+  display: block;
+
+  color: #166534;
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+
+.booking-desk-customer-found span {
+  display: block;
+
+  margin-top: 3px;
+
+  overflow-wrap: anywhere;
+
+  color: #475569;
+
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+
+.booking-desk-customer-found > div:last-child {
+  display: flex;
+  flex: 0 0 auto;
+
+  gap: 8px;
+}
+
+
+/* ============================================================
+   FORM GRID
+============================================================ */
+
+.booking-desk-form-grid {
+  align-items: start;
+
+  gap:
+    16px
+    18px;
+}
+
+
+.booking-desk-field--full {
+  grid-column: 1 / -1;
+}
+
+
+.booking-desk-field textarea {
+  width: 100%;
+  min-width: 0;
+
+  min-height: 96px;
+
+  padding: 11px 12px;
+
+  border:
+    1px solid
+    var(--color-border);
+
+  border-radius: 8px;
+
+  resize: vertical;
+
+  background: #ffffff;
+
+  color:
+    var(--color-text);
+
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+
+.booking-desk-field textarea:focus {
+  outline: none;
+
+  border-color:
+    var(--color-primary);
+
+  box-shadow:
+    0 0 0 3px
+    rgba(15, 35, 91, 0.08);
+}
+
+
+/* ============================================================
+   PAYMENT SUMMARY
+============================================================ */
+
+.booking-desk-price-summary {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      4,
+      minmax(0, 1fr)
+    );
+
+  gap: 10px;
+
+  margin-top: 20px;
+
+  padding: 14px;
+
+  border:
+    1px solid
+    var(--color-border);
+
+  border-radius: 10px;
+
+  background:
+    var(--color-surface-muted);
+}
+
+
+.booking-desk-price-summary > div {
+  min-width: 0;
+
+  padding: 11px 12px;
+
+  border:
+    1px solid
+    var(--color-divider);
+
+  border-radius: 8px;
+
+  background: #ffffff;
+}
+
+
+.booking-desk-price-summary span {
+  display: block;
+
+  color:
+    var(--color-text-muted);
+
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+
+.booking-desk-price-summary strong {
+  display: block;
+
+  margin-top: 5px;
+
+  overflow-wrap: anywhere;
+
+  color:
+    var(--color-text);
+
+  font-size: 15px;
+  font-weight: 700;
+}
+
+
+.booking-desk-price-summary__total {
+  border-color: #c7d7ff !important;
+
+  background: #f8faff !important;
+}
+
+
+.booking-desk-price-summary__total strong {
+  color:
+    var(--color-primary);
+}
+
+
+/* ============================================================
+   REVIEW GRID
+============================================================ */
+
+.booking-desk-review-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      2,
+      minmax(0, 1fr)
+    );
+
+  gap: 14px;
+}
+
+
+.booking-desk-review-card {
+  min-width: 0;
+
+  overflow: hidden;
+
+  border:
+    1px solid
+    var(--color-border);
+
+  border-radius: 10px;
+
+  background: #ffffff;
+}
+
+
+.booking-desk-review-card h3 {
+  margin: 0;
+
+  padding:
+    13px
+    15px;
+
+  border-bottom:
+    1px solid
+    var(--color-divider);
+
+  background:
+    var(--color-surface-muted);
+
+  color:
+    var(--color-text);
+
+  font-size: 15px;
+  font-weight: 700;
+}
+
+
+.booking-desk-review-card > div {
+  display: grid;
+
+  grid-template-columns:
+    minmax(100px, 0.75fr)
+    minmax(0, 1.25fr);
+
+  align-items: center;
+
+  gap: 14px;
+
+  min-height: 48px;
+
+  padding:
+    10px
+    15px;
+
+  border-bottom:
+    1px solid
+    var(--color-divider);
+}
+
+
+.booking-desk-review-card > div:last-child {
+  border-bottom: 0;
+}
+
+
+.booking-desk-review-card span {
+  color:
+    var(--color-text-muted);
+
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+
+.booking-desk-review-card strong {
+  min-width: 0;
+
+  overflow-wrap: anywhere;
+
+  text-align: right;
+
+  color:
+    var(--color-text);
+
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+
+/* ============================================================
+   REVIEW ROOM DETAILS
+============================================================ */
+
+.booking-desk-review-rooms {
+  margin-top: 16px;
+
+  overflow: hidden;
+
+  border:
+    1px solid
+    var(--color-border);
+
+  border-radius: 10px;
+
+  background: #ffffff;
+}
+
+
+.booking-desk-review-rooms > h3 {
+  margin: 0;
+
+  padding:
+    13px
+    15px;
+
+  border-bottom:
+    1px solid
+    var(--color-divider);
+
+  background:
+    var(--color-surface-muted);
+
+  color:
+    var(--color-text);
+
+  font-size: 15px;
+  font-weight: 700;
+}
+
+
+.booking-desk-review-room {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 18px;
+
+  padding:
+    13px
+    15px;
+
+  border-bottom:
+    1px solid
+    var(--color-divider);
+}
+
+
+.booking-desk-review-room > div {
+  min-width: 0;
+}
+
+
+.booking-desk-review-room > div:last-child {
+  text-align: right;
+}
+
+
+.booking-desk-review-room strong {
+  display: block;
+
+  overflow-wrap: anywhere;
+
+  color:
+    var(--color-text);
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+
+.booking-desk-review-room span {
+  display: block;
+
+  margin-top: 3px;
+
+  overflow-wrap: anywhere;
+
+  color:
+    var(--color-text-muted);
+
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+
+.booking-desk-review-total {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 16px;
+
+  padding:
+    14px
+    15px;
+
+  background:
+    #f8faff;
+}
+
+
+.booking-desk-review-total span {
+  color:
+    var(--color-text-muted);
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+
+.booking-desk-review-total strong {
+  color:
+    var(--color-primary);
+
+  font-size: 17px;
+  font-weight: 700;
+}
+
+
+/* ============================================================
+   REVIEW SPECIAL REQUEST / NOTICE
+============================================================ */
+
+.booking-desk-review-request {
+  margin-top: 16px;
+
+  padding: 15px;
+
+  border:
+    1px solid
+    var(--color-border);
+
+  border-radius: 10px;
+
+  background: #ffffff;
+}
+
+
+.booking-desk-review-request h3 {
+  margin: 0;
+
+  color:
+    var(--color-text);
+
+  font-size: 15px;
+}
+
+
+.booking-desk-review-request p {
+  margin:
+    7px
+    0
+    0;
+
+  color:
+    var(--color-text-muted);
+
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+
+.booking-desk-review-note {
+  margin-top: 14px;
+
+  padding:
+    11px
+    13px;
+
+  border:
+    1px solid
+    #dbe4f2;
+
+  border-radius: 8px;
+
+  background:
+    #f8fafc;
+
+  color:
+    var(--color-text-muted);
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+
+/* ============================================================
+   TABLET
+============================================================ */
+
+@media (max-width: 1000px) {
+
+  .booking-desk-price-summary {
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(0, 1fr)
+      );
+  }
+}
+
+
+/* ============================================================
+   MOBILE
+============================================================ */
+
+@media (max-width: 768px) {
+
+  .booking-desk-customer-found {
+    align-items: flex-start;
+
+    flex-direction: column;
+  }
+
+
+  .booking-desk-customer-found > div:last-child {
+    width: 100%;
+
+    flex-direction: column;
+  }
+
+
+  .booking-desk-customer-found
+  .booking-desk-btn {
+    width: 100%;
+  }
+
+
+  .booking-desk-form-grid {
+    grid-template-columns:
+      1fr;
+
+    gap: 12px;
+  }
+
+
+  .booking-desk-field--full {
+    grid-column: auto;
+  }
+
+
+  .booking-desk-price-summary {
+    grid-template-columns:
+      1fr;
+  }
+
+
+  .booking-desk-review-grid {
+    grid-template-columns:
+      1fr;
+  }
+
+
+  .booking-desk-review-card > div {
+    grid-template-columns:
+      1fr;
+
+    gap: 4px;
+
+    padding:
+      11px
+      13px;
+  }
+
+
+  .booking-desk-review-card strong {
+    text-align: left;
+  }
+
+
+  .booking-desk-review-room {
+    align-items: flex-start;
+
+    flex-direction: column;
+
+    gap: 8px;
+  }
+
+
+  .booking-desk-review-room > div:last-child {
+    width: 100%;
+
+    text-align: left;
+  }
+
+
+  .booking-desk-review-total {
+    align-items: flex-start;
+
+    flex-direction: column;
+
+    gap: 5px;
+  }
+}
+
+
+/* ============================================================
+   SMALL MOBILE
+============================================================ */
+
+@media (max-width: 420px) {
+
+  .booking-desk-price-summary {
+    padding: 10px;
+  }
+
+
+  .booking-desk-review-card h3,
+  .booking-desk-review-rooms > h3 {
+    padding:
+      12px
+      13px;
+  }
+}
+
+
+/* UI-BD2-R1 SMALL MOBILE HEADER GAP FIX */
+
+@media (max-width: 640px) {
+
+  /*
+   * The desktop header uses justify-content: space-between.
+   * When the header becomes a vertical flex container on
+   * small mobile screens, that rule can stretch the content
+   * apart if any inherited/minimum height is present.
+   *
+   * Force the mobile header back to natural content height.
+   */
+
+  .booking-desk-page
+  > .booking-desk-header {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: stretch;
+    justify-content: flex-start;
+
+    width: 100%;
+
+    height: auto;
+    min-height: 0;
+    max-height: none;
+
+    gap: 14px;
+
+    margin-bottom: 16px;
+
+    padding: 0;
+  }
+
+
+  .booking-desk-page
+  > .booking-desk-header
+  > div {
+    width: 100%;
+
+    height: auto;
+    min-height: 0;
+
+    margin: 0;
+    padding: 0;
+  }
+
+
+  .booking-desk-page
+  > .booking-desk-header
+  h1 {
+    margin: 0;
+  }
+
+
+  .booking-desk-page
+  > .booking-desk-header
+  p {
+    margin:
+      5px
+      0
+      0;
+  }
+
+
+  .booking-desk-page
+  > .booking-desk-header
+  .booking-desk-back-link {
+    position: static;
+
+    width: 100%;
+
+    height: 40px;
+    min-height: 40px;
+
+    margin: 0;
+
+    align-self: stretch;
+  }
+
+
+  /*
+   * Stepper must begin immediately after the header.
+   */
+
+  .booking-desk-page
+  > .booking-desk-steps {
+    margin-top: 0;
+  }
+}
+
+
+@media (max-width: 420px) {
+
+  .booking-desk-page
+  > .booking-desk-header {
+    gap: 12px;
+
+    margin-bottom: 14px;
+  }
+
+
+  .booking-desk-page
+  > .booking-desk-header
+  .booking-desk-back-link {
+    min-height: 40px;
+  }
+}
+
+
+/* UI-BD2-R2 MOBILE HEADER HARD RESET */
+
+@media (max-width: 640px) {
+
+  /*
+   * Definitive mobile override.
+   *
+   * The Booking Desk header must size only to its actual
+   * content. Grid is intentionally used here instead of flex
+   * so no inherited flex sizing can create vertical space.
+   */
+
+  .booking-desk-page > .booking-desk-header {
+    display: grid !important;
+
+    grid-template-columns:
+      minmax(0, 1fr) !important;
+
+    grid-template-rows:
+      max-content
+      max-content !important;
+
+    grid-auto-rows:
+      max-content !important;
+
+    align-items:
+      start !important;
+
+    align-content:
+      start !important;
+
+    justify-items:
+      stretch !important;
+
+    justify-content:
+      stretch !important;
+
+    width:
+      100% !important;
+
+    height:
+      auto !important;
+
+    min-height:
+      0 !important;
+
+    max-height:
+      none !important;
+
+    block-size:
+      auto !important;
+
+    min-block-size:
+      0 !important;
+
+    max-block-size:
+      none !important;
+
+    aspect-ratio:
+      auto !important;
+
+    flex:
+      none !important;
+
+    flex-wrap:
+      nowrap !important;
+
+    gap:
+      12px !important;
+
+    margin:
+      0 0 14px !important;
+
+    padding:
+      0 !important;
+  }
+
+
+  /*
+   * Heading / description wrapper must also remain
+   * content-sized.
+   */
+
+  .booking-desk-page
+  > .booking-desk-header
+  > div:first-child {
+    display:
+      block !important;
+
+    width:
+      100% !important;
+
+    height:
+      auto !important;
+
+    min-height:
+      0 !important;
+
+    max-height:
+      none !important;
+
+    block-size:
+      auto !important;
+
+    min-block-size:
+      0 !important;
+
+    max-block-size:
+      none !important;
+
+    flex:
+      none !important;
+
+    align-self:
+      start !important;
+
+    justify-self:
+      stretch !important;
+
+    margin:
+      0 !important;
+
+    padding:
+      0 !important;
+  }
+
+
+  .booking-desk-page
+  > .booking-desk-header
+  h1 {
+    margin:
+      0 !important;
+
+    padding:
+      0 !important;
+  }
+
+
+  .booking-desk-page
+  > .booking-desk-header
+  p {
+    margin:
+      5px 0 0 !important;
+
+    padding:
+      0 !important;
+  }
+
+
+  /*
+   * Back button becomes the second natural grid row.
+   */
+
+  .booking-desk-page
+  > .booking-desk-header
+  > .booking-desk-back-link {
+    position:
+      static !important;
+
+    inset:
+      auto !important;
+
+    display:
+      inline-flex !important;
+
+    width:
+      100% !important;
+
+    height:
+      40px !important;
+
+    min-height:
+      40px !important;
+
+    max-height:
+      40px !important;
+
+    flex:
+      none !important;
+
+    align-self:
+      start !important;
+
+    justify-self:
+      stretch !important;
+
+    margin:
+      0 !important;
+
+    transform:
+      none !important;
+  }
+
+
+  /*
+   * Stepper follows immediately after the header.
+   */
+
+  .booking-desk-page
+  > .booking-desk-steps {
+    position:
+      relative !important;
+
+    width:
+      100% !important;
+
+    height:
+      auto !important;
+
+    min-height:
+      0 !important;
+
+    margin-top:
+      0 !important;
+  }
+}
+
+
+@media (max-width: 420px) {
+
+  .booking-desk-page > .booking-desk-header {
+    gap:
+      10px !important;
+
+    margin-bottom:
+      12px !important;
+  }
+}
+
+/* HMS-056: Booking Desk confirmation width */
+@media (max-width: 360px) {
+  body:has(.booking-desk-success) {
+    min-width: 0;
+  }
+}

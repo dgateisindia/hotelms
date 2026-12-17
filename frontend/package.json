@@ -1,0 +1,40 @@
+{
+  "name": "hotelier-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@clerk/clerk-react": "^5.61.8",
+    "axios": "^1.6.7",
+    "html2canvas": "^1.4.1",
+    "jspdf": "^4.2.1",
+    "qrcode.react": "^3.2.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.22.0",
+    "react-scripts": "5.0.1",
+    "recharts": "^3.9.0",
+    "sweetalert2": "^11.26.25"
+  },
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "dev:mock": "node dev-mock/server.cjs",
+    "test:mock": "node --test dev-mock/preview.test.cjs dev-mock/production-exclusion.test.cjs"
+  },
+  "proxy": "http://localhost:5000",
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}
