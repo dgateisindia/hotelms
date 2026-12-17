@@ -4,3 +4,24 @@ backend/node_modules/
 .env
 build/
 dist/git
+# Local tests, regression scripts, and mock previews
+/test/
+/tests/
+/backend/test/
+/backend/tests/
+/frontend/test/
+/frontend/tests/
+/frontend/e2e/
+/qa/
+/hms-regression/
+/Run-HmsRegression.ps1
+/frontend/dev-mock/
+__tests__/
+__mocks__/
+*.test.*
+*.spec.*
+*.temporary.*
+setupTests.*
+coverage/
+test-results/
+playwright-report/
