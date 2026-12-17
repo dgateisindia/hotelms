@@ -1,3 +1,5 @@
+import { useAuth, useClerk } from "@clerk/clerk-react";
+import { useState } from "react";
 import { useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
@@ -9,6 +11,23 @@ const ROLE_ROUTES = Object.freeze({
 });
 
 function PostLoginRedirect() {
+  const { sessionId } = useAuth();
+  const { signOut } = useClerk();
+  const [switchingAccount, setSwitchingAccount] = useState(false);
+  const [switchAccountError, setSwitchAccountError] = useState("");
+
+  async function handleSwitchAccount() {
+    if (!sessionId || switchingAccount) return;
+
+    setSwitchAccountError("");
+    setSwitchingAccount(true);
+    try {
+      await signOut({ sessionId, redirectUrl: "/login" });
+    } catch {
+      setSwitchAccountError("Unable to sign out. Please try again.");
+      setSwitchingAccount(false);
+    }
+  }
   const navigate = useNavigate();
   const { state: loginState } = useLocation();
 
@@ -101,6 +120,18 @@ function PostLoginRedirect() {
           >
             Retry Account Verification
           </button>
+          <button
+            type="button"
+            className="btn btn-outline"
+            disabled={!sessionId || switchingAccount}
+            onClick={handleSwitchAccount}
+          >
+            {switchingAccount ? "Signing out..." : "Use a different account"}
+          </button>
+
+          {switchAccountError && (
+            <p role="alert">{switchAccountError}</p>
+          )}
         </section>
       </main>
     );
